@@ -1,0 +1,43 @@
+# SiLA Spring Boot Starter - Basic Example Configuration
+
+spring:
+  application:
+    name: sila-basic-example
+
+# SiLA Configuration
+sila:
+  # Enable auto-connection to configured servers
+  auto-connect: true
+
+  # Allow unsecure connections (ONLY for testing!)
+  # Set to true if your test servers don't have valid certificates
+  allow-unsecure-connection: false
+
+  # Enable Spring event publishing
+  enable-events: true
+
+  # Server configurations
+  servers:
+    # Example: Connect to a local test server
+    - host: localhost
+      port: 50051
+      name: Local Test Server
+      auto-connect: true
+
+    # Example: Connect with self-signed certificate (uncomment to use)
+    # - host: 192.168.1.100
+    #   port: 50052
+    #   name: Remote Server
+    #   certificate: |
+    #     -----BEGIN CERTIFICATE-----
+    #     ... your certificate here ...
+    #     -----END CERTIFICATE-----
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.anode.sila: DEBUG
+    com.anode.sila.examples: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

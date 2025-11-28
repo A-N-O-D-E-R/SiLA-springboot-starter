@@ -1,0 +1,17 @@
+# Test configuration for SiLA Spring Boot Starter
+
+sila:
+  auto-connect: false
+  allow-unsecure-connection: false
+  enable-events: true
+
+  servers:
+    - host: localhost
+      port: 50051
+      name: Test Server 1
+      auto-connect: false
+
+    - host: localhost
+      port: 50052
+      name: Test Server 2
+      auto-connect: false

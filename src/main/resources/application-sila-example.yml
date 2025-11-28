@@ -1,0 +1,38 @@
+# Example SiLA configuration for Spring Boot
+# Copy this to your application.yml or application.properties
+
+sila:
+  # Enable auto-connection to configured servers on startup
+  auto-connect: true
+
+  # Allow unsecure connections (NOT recommended for production)
+  # Only use for testing purposes
+  allow-unsecure-connection: false
+
+  # Enable Spring event publishing for connection state changes
+  enable-events: true
+
+  # List of SiLA servers to connect to
+  servers:
+    # Example server with trusted certificate
+    - host: localhost
+      port: 50051
+      name: Local Test Server
+      auto-connect: true
+
+    # Example server with self-signed certificate
+    - host: 192.168.1.100
+      port: 50052
+      name: Production Server
+      auto-connect: true
+      certificate: |
+        -----BEGIN CERTIFICATE-----
+        MIIDXTCCAkWgAwIBAgIJAKl3qKcVPMqsMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNV
+        ... (your certificate here)
+        -----END CERTIFICATE-----
+
+    # Example server that won't auto-connect
+    - host: 192.168.1.101
+      port: 50053
+      name: Backup Server
+      auto-connect: false

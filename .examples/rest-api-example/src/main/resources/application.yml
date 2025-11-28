@@ -1,0 +1,28 @@
+# SiLA Spring Boot Starter - REST API Example Configuration
+
+spring:
+  application:
+    name: sila-rest-api-example
+
+server:
+  port: 8080
+
+# SiLA Configuration
+sila:
+  # Disable auto-connect - we'll connect via REST API
+  auto-connect: false
+
+  # Allow unsecure connections for testing
+  allow-unsecure-connection: false
+
+  # Enable Spring event publishing
+  enable-events: true
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.anode.sila: DEBUG
+    com.anode.sila.examples: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
